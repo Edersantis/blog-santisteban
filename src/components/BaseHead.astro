@@ -147,6 +147,25 @@ const jsonLd = {
 ---
 
 <meta charset="utf-8" />
+
+<!-- Google Analytics: only measure visits on the public blog, not deploy previews. -->
+<script is:inline>
+	if (window.location.hostname === 'blog.santisteban.co') {
+		const measurementId = 'G-YN2T78CH36';
+		window.dataLayer = window.dataLayer || [];
+		function gtag() { window.dataLayer.push(arguments); }
+		gtag('js', new Date());
+		gtag('config', measurementId, {
+			allow_google_signals: false,
+			allow_ad_personalization_signals: false,
+		});
+		const tag = document.createElement('script');
+		tag.async = true;
+		tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+		document.head.appendChild(tag);
+	}
+</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="theme-color" content="#090909" />
 <script is:inline>
