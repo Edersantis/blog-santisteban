@@ -4,12 +4,16 @@ export type BlogPost = CollectionEntry<'blog'>;
 
 /**
  * Artículos visibles.
- * En `astro dev` entran también los borradores, para poder revisarlos.
- * En `astro build` (producción) un `draft: true` no se genera ni se lista.
+ * En `astro dev` entran también los borradores y las entradas programadas, para poder revisarlos.
+ * En `astro build` (producción) no se generan ni se listan:
+ * - los `draft: true`;
+ * - las entradas con `pubDate` futura. Salen en la primera compilación posterior a esa hora
+ *   (la dispara cada mañana `.github/workflows/publicar-programadas.yml`).
  */
 export async function getPublishedPosts(): Promise<BlogPost[]> {
+	const now = Date.now();
 	const posts = await getCollection('blog', ({ data }) => {
-		return import.meta.env.DEV || data.draft !== true;
+		return import.meta.env.DEV || (data.draft !== true && data.pubDate.valueOf() <= now);
 	});
 
 	return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());

@@ -1,0 +1,54 @@
+# Publica las entradas programadas (pubDate futura) del blog.
+# El sitio oculta en producción las entradas cuya fecha aún no llega (src/lib/posts.ts).
+# Cada mañana, a las 7:00 de Guatemala (13:00 UTC), este flujo revisa si alguna llegó a su hora
+# después de la última compilación. Si es así, sube un commit vacío a main: Netlify vuelve a
+# compilar el sitio y la entrada aparece. Luego avisa a IndexNow con la URL nueva.
+# GitHub puede iniciar los flujos programados con unos minutos de retraso.
+name: Publicar entradas programadas
+
+on:
+  schedule:
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: 'Recompilar aunque no haya entradas programadas (prueba)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-programadas
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Buscar entradas que llegaron a su hora
+        id: due
+        run: node scripts/entradas-programadas.mjs "$(git log -1 --format=%cI)" >> "$GITHUB_OUTPUT"
+
+      - name: Recompilar el sitio en Netlify
+        if: steps.due.outputs.due == 'true' || inputs.forzar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "Publicar entradas programadas ${{ steps.due.outputs.urls }}"
+          git push origin HEAD:main
+
+      - name: Avisar a IndexNow cuando el sitio esté publicado
+        if: steps.due.outputs.due == 'true'
+        run: |
+          sleep 300
+          node scripts/indexnow.mjs ${{ steps.due.outputs.urls }}
