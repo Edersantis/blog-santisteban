@@ -5,14 +5,20 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 import { readdirSync, readFileSync } from 'node:fs';
 
-/** Fecha de la última modificación de cada nota, para `lastmod` en el sitemap. */
+/**
+ * Fecha de la última modificación de cada nota, para `lastmod` en el sitemap.
+ * Las entradas programadas (pubDate futura) se ignoran hasta su hora, igual que en `src/lib/posts.ts`.
+ */
 function postDates() {
 	const dir = new URL('./src/content/blog/', import.meta.url);
 	const dates = new Map();
+	const now = Date.now();
 	for (const file of readdirSync(dir)) {
 		if (!/\.mdx?$/.test(file)) continue;
 		const front = readFileSync(new URL(file, dir), 'utf8').split('---')[1] ?? '';
 		const field = (name) => front.match(new RegExp(`^${name}:\\s*['"]?([^'"\\n]+)`, 'm'))?.[1];
+		const published = new Date(field('pubDate') ?? '');
+		if (Number.isNaN(published.valueOf()) || published.valueOf() > now) continue;
 		const date = new Date(field('updatedDate') ?? field('pubDate') ?? '');
 		if (!Number.isNaN(date.valueOf())) dates.set(`/blog/${file.replace(/\.mdx?$/, '')}/`, date);
 	}
