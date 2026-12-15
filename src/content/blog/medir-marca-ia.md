@@ -1,7 +1,7 @@
 ---
 title: 'Cómo medir si tu marca aparece en ChatGPT y en las respuestas de IA de Google'
 description: 'Cómo saber si tu marca aparece en AI Overviews, AI Mode y ChatGPT: qué revisar en Search Console y Google Analytics, una prueba mensual y un tablero mínimo.'
-pubDate: 2026-12-17T07:00:00-06:00
+pubDate: 2026-12-16T07:00:00-06:00
 section: articulos
 topic: Marketing y medición
 tags:
@@ -89,7 +89,7 @@ Una hoja de cálculo basta. Esta fila es solo un ejemplo:
 
 | Pregunta | Asistente | ¿Aparece tu marca? | ¿Cita tu página? | Competidores citados | Fecha |
 | --- | --- | --- | --- | --- | --- |
-| ¿Quién capacita equipos en IA en Guatemala? | ChatGPT | No | No | Empresa A, Empresa B | 17/12/2026 |
+| ¿Quién capacita equipos en IA en Guatemala? | ChatGPT | No | No | Empresa A, Empresa B | 16/12/2026 |
 
 Las respuestas cambian según la persona y el momento, así que una sola prueba no dice mucho. Lo que vale es comparar mes a mes: ¿apareces en más preguntas? ¿Qué competidores se repiten? ¿Qué páginas suyas citan y qué tienen que no tenga la tuya?
 
