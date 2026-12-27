@@ -9,11 +9,14 @@ export type BlogPost = CollectionEntry<'blog'>;
  * - los `draft: true`;
  * - las entradas con `pubDate` futura. Salen en la primera compilación posterior a esa hora
  *   (la dispara cada mañana `.github/workflows/publicar-programadas.yml`).
+ * En las vistas previas de Netlify (`CONTEXT=deploy-preview`) sí salen las entradas programadas,
+ * para poder revisarlas antes de aprobarlas. Los borradores siguen ocultos.
  */
 export async function getPublishedPosts(): Promise<BlogPost[]> {
 	const now = Date.now();
+	const isPreview = process.env.CONTEXT === 'deploy-preview';
 	const posts = await getCollection('blog', ({ data }) => {
-		return import.meta.env.DEV || (data.draft !== true && data.pubDate.valueOf() <= now);
+		return import.meta.env.DEV || (data.draft !== true && (isPreview || data.pubDate.valueOf() <= now));
 	});
 
 	return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
