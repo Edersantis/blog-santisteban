@@ -2,7 +2,8 @@
 # El sitio oculta en producción las entradas cuya fecha aún no llega (src/lib/posts.ts).
 # Cada mañana, a las 7:00 de Guatemala (13:00 UTC), este flujo revisa si alguna llegó a su hora
 # después de la última compilación. A las 7:30 (13:30 UTC) corre una revisión de respaldo, por si
-# GitHub retrasó o se saltó la primera: solo recompila si algo sigue pendiente. Si es así, sube un commit vacío a main: Netlify vuelve a
+# GitHub retrasó o se saltó la primera: solo recompila si algo sigue pendiente. A las 9:00 (15:00 UTC) y 9:30 (15:30 UTC)
+# corre otra revisión igual, para las entradas programadas a las 9:00. Si hay algo pendiente, sube un commit vacío a main: Netlify vuelve a
 # compilar el sitio y la entrada aparece. Luego avisa a IndexNow con la URL nueva.
 # GitHub puede iniciar los flujos programados con unos minutos de retraso.
 name: Publicar entradas programadas
@@ -11,6 +12,8 @@ on:
   schedule:
     - cron: '0 13 * * *'
     - cron: '30 13 * * *'
+    - cron: '0 15 * * *'
+    - cron: '30 15 * * *'
   workflow_dispatch:
     inputs:
       forzar:
