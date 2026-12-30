@@ -1,7 +1,9 @@
 ---
-title: 'Cómo medir si tu marca aparece en ChatGPT y en las respuestas de IA de Google'
-description: 'Cómo saber si tu marca aparece en AI Overviews, AI Mode y ChatGPT: qué revisar en Search Console y Google Analytics, una prueba mensual y un tablero mínimo.'
+title: 'Cómo medir la visibilidad de tu marca en ChatGPT y Google IA'
+seoTitle: 'Cómo medir la visibilidad de tu marca en ChatGPT y Google IA'
+description: 'Mide menciones, citas, visitas y contactos desde ChatGPT y Google IA. Guía paso a paso con Search Console, Analytics y una prueba manual de tu marca.'
 pubDate: 2026-12-16T07:00:00-06:00
+updatedDate: 2026-12-29T21:41:22-06:00
 section: articulos
 topic: Marketing y medición
 tags:
@@ -42,11 +44,11 @@ Antes de abrir cualquier herramienta, separa tres preguntas distintas:
 
 | Pregunta | Google (AI Overviews y AI Mode) | ChatGPT, Claude, Gemini y otros asistentes |
 | --- | --- | --- |
-| ¿Aparezco? | Sí: informe de IA generativa en Search Console | Solo con una prueba manual |
+| ¿Aparezco? | Sí: informe de IA generativa en Search Console | Pruebas manuales o herramientas de seguimiento, dentro de su muestra |
 | ¿Me visitan? | Sí: clics en el mismo informe | Sí, en Google Analytics, si el asistente envía el origen |
 | ¿Me sirve? | En tu analítica y tu CRM | En tu analítica y tu CRM |
 
-Lo que no vas a ver es cuántas veces un asistente te mencionó sin enlazarte. Ese hueco se cubre con la prueba manual y preguntando a tus clientes.
+Lo que no vas a ver es cuántas veces un asistente te mencionó sin enlazarte. Puedes investigar ese hueco con pruebas manuales, herramientas de seguimiento y preguntas a tus clientes. Sus resultados deben interpretarse dentro de la muestra observada.
 
 ## 1. Revisa el informe de IA generativa en Search Console
 
@@ -78,7 +80,7 @@ La limitación: el canal solo funciona cuando el asistente envía el origen. Si 
 
 ## 3. Haz una prueba manual cada mes
 
-Para ChatGPT y los demás asistentes no existe un informe oficial de menciones. La forma honesta de medirlo es una prueba sencilla, repetida con disciplina.
+Para ChatGPT y los demás asistentes no existe un informe oficial de menciones. Puedes observarlo con una prueba sencilla, repetida con disciplina, o automatizar parte del seguimiento con una herramienta. En ambos casos necesitas conservar las preguntas, las condiciones y las respuestas.
 
 1. **Elige entre 10 y 20 preguntas reales.** Las que te hacen tus clientes antes de comprar, no las que te gustaría que te hicieran. Incluye algunas con tu ciudad o tu país.
 2. **Pregúntalas en los asistentes que usa tu cliente.** Como mínimo, ChatGPT y el modo IA de Google. Si tu público es técnico, suma Claude o Perplexity.
@@ -123,6 +125,8 @@ No necesitas una plataforma nueva. Con estas cinco filas revisas todo en una hor
 | Contactos que vienen de páginas citadas por IA | Analytics y CRM | Mensual |
 
 Si vas a pagar una herramienta de «visibilidad en IA», hazlo después de tener este tablero, no antes. Pregunta qué preguntas consulta, en qué países e idiomas, con qué frecuencia y cómo trata la variación entre respuestas. Una cifra única que no puedes revisar pregunta por pregunta no te ayuda a decidir.
+
+Si estás eligiendo una plataforma, revisa la [comparativa de herramientas gratuitas y de pago para saber si tu marca aparece en ChatGPT](/blog/herramientas-visibilidad-marca-chatgpt/). Complementa este método con los criterios para evaluar cada opción.
 
 Y si quieres que la medición forme parte de un proyecto más amplio de IA en tu empresa, el orden importa: primero el problema, después la métrica y al final la herramienta. Lo explico en [Tres decisiones antes de empezar un proyecto de IA](/blog/tres-decisiones-proyecto-ia/).
 

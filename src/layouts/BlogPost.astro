@@ -17,7 +17,7 @@ type Props = CollectionEntry<'blog'>['data'] & {
 	older?: CollectionEntry<'blog'>;
 };
 
-const { title, description, pubDate, updatedDate, heroImage, heroAlt, socialImage, summary, faq, showCover, topic, section, tags, draft, author, readingMinutes, headings = [], related, newer, older } =
+const { title, seoTitle, description, pubDate, updatedDate, heroImage, heroAlt, socialImage, summary, faq, showCover, topic, section, tags, draft, author, readingMinutes, headings = [], related, newer, older } =
 	Astro.props;
 
 const readingLabel = readingMinutes === 1 ? '1 min de lectura' : `${readingMinutes} min de lectura`;
@@ -43,6 +43,7 @@ const faqJsonLd = faq?.length
 
 <Base
 	title={title}
+	fullTitle={seoTitle}
 	description={description}
 	image={socialImage ?? heroImage}
 	imageAlt={heroAlt}

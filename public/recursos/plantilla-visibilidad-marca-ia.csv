@@ -1,0 +1,7 @@
+﻿Fecha;Plataforma;Modelo o modo;Búsqueda web;País o ubicación;Idioma;Tipo de pregunta;Pregunta;Marca evaluada;Mención de marca (sí/no);Cita a dominio propio (sí/no);Competidores mencionados;Fuentes citadas;Respuesta o enlace de evidencia;Observaciones
+;;;;;Español;Descubrimiento;¿Qué empresas de [sector] recomiendas en [país]?;[marca];;;;;;
+;;;;;Español;Necesidad;¿Quién puede ayudar a [tipo de empresa] a resolver [problema]?;[marca];;;;;;
+;;;;;Español;Selección;¿Qué debo evaluar antes de contratar [servicio]?;[marca];;;;;;
+;;;;;Español;Comparación;¿Qué diferencias hay entre [marca] y [competidor]?;[marca];;;;;;
+;;;;;Español;Marca;¿Qué servicios ofrece [marca] en [país]?;[marca];;;;;;
+;;;;;Español;Exactitud;¿Qué información actual existe sobre [marca]?;[marca];;;;;;
